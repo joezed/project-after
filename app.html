@@ -1,72 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover"
-  />
-  <title>After — App</title>
-  <link rel="icon" href="res/favicon/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>after</title>
+  <link rel="icon" href="res/favicon/favicon-32x32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="res/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="res/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="res/style.css" />
 </head>
-<body>
-  <!-- App shell -->
+<body class="app">
+  <div class="bg-svg" aria-hidden="true">
+    <object data="res/bg.svg" type="image/svg+xml" tabindex="-1"></object>
+  </div>
+
   <header class="app-header">
-    <div class="app-header-left">
-      <a class="app-logo" href="index.html">after</a>
-    </div>
-    <nav class="app-header-right">
-      <button id="journal-open" class="btn btn-ghost small">Journal</button>
-      <a class="btn btn-ghost small" href="about.html">About</a>
+    <button id="nav-home" class="app-logo" type="button" aria-label="after — home">after</button>
+    <nav class="app-nav">
+      <button id="nav-help" class="nav-link" type="button">help</button>
+      <button id="nav-settings" class="nav-link" type="button" hidden>settings</button>
     </nav>
   </header>
 
-  <main id="app-root" class="app-root" role="main" aria-live="polite">
-    <!-- Your conversation UI mounts/renders here via script.js -->
-    <div id="conversation" class="conversation"></div>
-  </main>
+  <main id="stage" class="stage" aria-live="polite"></main>
 
-  <!-- ===== Daily Journal Prompt (appears after mood is logged) ===== -->
-  <div id="journal-overlay" class="journal-overlay hidden" aria-hidden="true">
-    <div class="journal-modal" role="dialog" aria-modal="true" aria-labelledby="journal-title">
-      <h2 id="journal-title" class="journal-title">Want to jot down a few lines today?</h2>
-      <p class="journal-subtitle">Totally optional. Share a quick thought if you like.</p>
+  <noscript><p class="stage">after needs javascript switched on to work.</p></noscript>
 
-      <textarea
-        id="journal-textarea"
-        class="journal-textarea"
-        rows="5"
-        placeholder="Write a short entry for today..."
-      ></textarea>
+  <!-- C: support, always one tap away -->
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+    <div class="help-inner">
+      <h2 id="help-title">you don't have to do this alone</h2>
+      <p class="muted">free, confidential, real people on the other end.</p>
 
-      <div class="journal-actions">
-        <button id="journal-submit" class="btn btn-primary">submit</button>
-        <button id="journal-skip" class="btn btn-ghost">not today</button>
+      <div class="help-card">
+        <h3>Samaritans</h3>
+        <a class="help-action" href="tel:116123">call 116 123</a>
+        <p class="muted">any time, day or night. free from any phone.</p>
+      </div>
+      <div class="help-card">
+        <h3>Shout</h3>
+        <a class="help-action" href="sms:85258?&amp;body=SHOUT">text SHOUT to 85258</a>
+        <p class="muted">24/7 text support, if talking out loud feels like too much.</p>
+      </div>
+      <div class="help-card">
+        <h3>CALM</h3>
+        <a class="help-action" href="tel:0800585858">call 0800 58 58 58</a>
+        <p class="muted">5pm to midnight, every day.</p>
+      </div>
+      <div class="help-card">
+        <h3>NHS 111</h3>
+        <a class="help-action" href="tel:111">call 111</a>
+        <p class="muted">in England, choose option 2 for urgent mental health support.</p>
       </div>
 
-      <div id="journal-notice" class="journal-notice" aria-live="polite"></div>
+      <p class="help-urgent">if you're in danger, or might act on thoughts of harming yourself, call 999 or go to A&amp;E now.</p>
+      <p class="muted small-print">after is a journal, not a crisis service. these numbers are for the UK.</p>
+      <button class="btn btn-ghost" type="button" data-close>close</button>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ===== Journal List Screen (QA + user browsing) ===== -->
-  <div id="journal-list-overlay" class="journal-list-overlay hidden" aria-hidden="true">
-    <div class="journal-list-modal" role="dialog" aria-modal="true" aria-labelledby="journal-list-title">
-      <div class="journal-list-head">
-        <h2 id="journal-list-title" class="journal-title">Your Journal</h2>
-        <button id="journal-close" class="btn btn-ghost small" aria-label="Close Journal">Close</button>
-      </div>
-
-      <div class="journal-list-meta">
-        <span id="journal-count" class="muted"></span>
-        <button id="journal-export" class="btn small" title="Export as JSON">Export</button>
-        <button id="journal-clear" class="btn btn-danger small" title="Delete all entries">Clear</button>
-      </div>
-
-      <div id="journal-list" class="journal-list" role="list"></div>
-    </div>
-  </div>
-
-  <script src="res/script.js"></script>
+  <script src="res/js/store.js"></script>
+  <script src="res/js/convo.js"></script>
+  <script src="res/js/insights.js"></script>
+  <script src="res/js/app.js"></script>
 </body>
 </html>
